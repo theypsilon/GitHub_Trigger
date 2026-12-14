@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "github-trigger",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Cron only: no public URL.
+  "workers_dev": false,
+  "preview_urls": false,
+
+  "observability": { "enabled": true },
+
+  // Every distinct cron used in WORKFLOWS below must also be listed here, written identically.
+  // Times are UTC. The Cloudflare free plan allows 5 cron triggers per account.
+  "triggers": {
+    "crons": [
+      "0,20,40 * * * *",
+      "10,30,50 * * * *"
+    ]
+  },
+
+  "vars": {
+    // cron:     when to trigger it. The offset goes in the minutes field.
+    // repo:     owner/name
+    // workflow: file name inside .github/workflows, it must have a workflow_dispatch trigger
+    // token:    NAME of the secret holding the GitHub token. Never put the token itself here.
+    // ref:      optional, branch or tag to run on (default: "main")
+    // inputs:   optional, workflow_dispatch inputs, e.g. { "key": "value" }
+    "WORKFLOWS": [
+      { "cron": "0,20,40 * * * *", "repo": "MiSTer-devel/Distribution_MiSTer", "workflow": "update_distribution.yml", "token": "GITHUB_TOKEN_MISTER_DEVEL" },
+      { "cron": "10,30,50 * * * *", "repo": "theypsilon/MultiDatabases_MiSTer", "workflow": "build_databases.yml", "token": "GITHUB_TOKEN_THEYPSILON" }
+    ]
+  }
+}
