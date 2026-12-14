@@ -12,11 +12,13 @@ Everything is in [`wrangler.jsonc`](wrangler.jsonc):
    ```
 2. If no other workflow uses that cron yet, add the same string to `triggers.crons`. Without this it never runs.
 
-Then deploy again. Optional fields: `ref` (default `main`) and `inputs`.
+Then push to `main`. Optional fields: `ref` (default `main`) and `inputs`.
 
 Crons are in UTC. The offset goes in the minutes field: `0,20,40` is every 20 minutes from :00, `10,30,50` is every 20 minutes from :10.
 
 ## Deploying
+
+Pushing to `main` deploys it, through Cloudflare's Workers Builds. To deploy by hand instead:
 
 ```sh
 npm install
@@ -26,14 +28,15 @@ npm run deploy
 
 ## Tokens
 
-`token` is the name of a secret, so entries can share one or use different ones. Add them in the Cloudflare dashboard, in the worker's *Settings > Variables and Secrets*, with type **Secret** (type *Text* gets removed on the next deploy).
+`token` is the name of a secret, so entries can share one or use different ones. Both current workflows use `GITHUB_TOKEN_THEYPSILON`, a classic GitHub token with the `repo` scope. To set or replace it:
 
-| Secret | Needs access to |
-| --- | --- |
-| `GITHUB_TOKEN_MISTER_DEVEL` | `MiSTer-devel/Distribution_MiSTer` |
-| `GITHUB_TOKEN_THEYPSILON` | `theypsilon/MultiDatabases_MiSTer` |
+```sh
+npx wrangler secret put GITHUB_TOKEN_THEYPSILON
+```
 
-Use fine-grained tokens with the repository permission *Actions: Read and write*. Each one only covers a single owner, hence the two secrets.
+It can also be set in the Cloudflare dashboard, in the worker's *Settings > Variables and Secrets*, with type **Secret** (type *Text* gets removed on the next deploy).
+
+Fine-grained tokens work too, with the repository permission *Actions: Read and write*. Each one only covers a single owner, so `MiSTer-devel` and `theypsilon` would need separate secrets.
 
 ## Testing locally
 

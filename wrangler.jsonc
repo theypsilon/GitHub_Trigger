@@ -27,7 +27,7 @@
     // ref:      optional, branch or tag to run on (default: "main")
     // inputs:   optional, workflow_dispatch inputs, e.g. { "key": "value" }
     "WORKFLOWS": [
-      { "cron": "0,20,40 * * * *", "repo": "MiSTer-devel/Distribution_MiSTer", "workflow": "update_distribution.yml", "token": "GITHUB_TOKEN_MISTER_DEVEL" },
+      { "cron": "0,20,40 * * * *", "repo": "MiSTer-devel/Distribution_MiSTer", "workflow": "update_distribution.yml", "token": "GITHUB_TOKEN_THEYPSILON" },
       { "cron": "10,30,50 * * * *", "repo": "theypsilon/MultiDatabases_MiSTer", "workflow": "build_databases.yml", "token": "GITHUB_TOKEN_THEYPSILON" }
     ]
   }
